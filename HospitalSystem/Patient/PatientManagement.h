@@ -1,4 +1,3 @@
-
 #ifndef PATIENTMANAGEMENT_H
 #define PATIENTMANAGEMENT_H
 
@@ -9,6 +8,7 @@
 using namespace std;
 
 class PatientManagement {
+
 private:
     vector<Patient> patients;
     int nextID;
@@ -21,12 +21,17 @@ private:
 public:
     PatientManagement();
 
+    // PATIENT MANAGEMENT
     void registerPatient();
     void viewPatients() const;
     void searchPatient() const;
     void updatePatient();
     void deletePatient();
 
+    // PATIENT PROFILE
+    void viewPatientProfile(int patientID) const;
+
+    // PATIENT LOGIN
     int loginPatient() const;
 };
 
