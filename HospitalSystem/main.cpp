@@ -14,15 +14,18 @@ using namespace std;
 
 
 // ADMIN DASHBOARD
+
 void adminMenu(
     PatientManagement &patientSystem,
     DoctorManagement &doctorSystem,
     QueueManagement &queueSystem,
     ReportManagement &reportSystem
 ) {
+
     int choice;
 
     do {
+
         cout << "\n================================\n";
         cout << "         ADMIN DASHBOARD\n";
         cout << "================================\n";
@@ -36,19 +39,25 @@ void adminMenu(
         cout << "Enter your choice: ";
 
         if (!(cin >> choice)) {
+
             cout << "Invalid input!\n";
+
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
             continue;
         }
 
         switch (choice) {
 
             // PATIENT MANAGEMENT
+
             case 1: {
+
                 int patientChoice;
 
                 do {
+
                     cout << "\n================================\n";
                     cout << "       PATIENT MANAGEMENT\n";
                     cout << "================================\n";
@@ -63,9 +72,12 @@ void adminMenu(
                     cout << "Enter your choice: ";
 
                     if (!(cin >> patientChoice)) {
+
                         cout << "Invalid input!\n";
+
                         cin.clear();
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
                         continue;
                     }
 
@@ -104,11 +116,15 @@ void adminMenu(
                 break;
             }
 
+
             // DOCTOR MANAGEMENT
+
             case 2: {
+
                 int doctorChoice;
 
                 do {
+
                     cout << "\n================================\n";
                     cout << "        DOCTOR MANAGEMENT\n";
                     cout << "================================\n";
@@ -125,9 +141,12 @@ void adminMenu(
                     cout << "Enter your choice: ";
 
                     if (!(cin >> doctorChoice)) {
+
                         cout << "Invalid input!\n";
+
                         cin.clear();
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
                         continue;
                     }
 
@@ -174,11 +193,15 @@ void adminMenu(
                 break;
             }
 
+
             // QUEUE MANAGEMENT
+
             case 3: {
+
                 int queueChoice;
 
                 do {
+
                     cout << "\n========== QUEUE MANAGEMENT ==========\n";
                     cout << "1. View All Queues\n";
                     cout << "2. View Current Queue\n";
@@ -187,12 +210,16 @@ void adminMenu(
                     cout << "5. Cancel Queue\n";
                     cout << "6. Generate Walk-in Queue\n";
                     cout << "0. Back to Admin Menu\n";
+
                     cout << "Enter choice: ";
 
                     if (!(cin >> queueChoice)) {
+
                         cout << "Invalid input!\n";
+
                         cin.clear();
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
                         continue;
                     }
 
@@ -203,6 +230,7 @@ void adminMenu(
                             break;
 
                         case 2: {
+
                             int doctorID;
                             string date;
 
@@ -213,10 +241,12 @@ void adminMenu(
                             cin >> date;
 
                             queueSystem.viewCurrentQueue(doctorID, date);
+
                             break;
                         }
 
                         case 3: {
+
                             int doctorID;
                             string date;
 
@@ -227,6 +257,7 @@ void adminMenu(
                             cin >> date;
 
                             queueSystem.callNextPatient(doctorID, date);
+
                             break;
                         }
 
@@ -239,6 +270,7 @@ void adminMenu(
                             break;
 
                         case 6: {
+
                             int patientID;
                             int doctorID;
                             string date;
@@ -274,22 +306,30 @@ void adminMenu(
                 break;
             }
 
+
             // REPORTS
+
             case 4: {
+
                 int reportChoice;
 
                 do {
+
                     cout << "\n========== REPORTS ==========\n";
                     cout << "1. Daily Report\n";
                     cout << "2. Weekly Report\n";
                     cout << "3. Monthly Report\n";
                     cout << "0. Back to Admin Menu\n";
+
                     cout << "Enter choice: ";
 
                     if (!(cin >> reportChoice)) {
+
                         cout << "Invalid input!\n";
+
                         cin.clear();
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
                         continue;
                     }
 
@@ -320,6 +360,7 @@ void adminMenu(
                 break;
             }
 
+
             case 0:
                 cout << "\nAdmin logged out successfully!\n";
                 break;
@@ -333,15 +374,19 @@ void adminMenu(
 
 
 // PATIENT DASHBOARD
+
 void patientDashboard(
     int patientID,
+    PatientManagement &patientSystem,
     DoctorManagement &doctorSystem,
     AppointmentManagement &appointmentSystem,
     QueueManagement &queueSystem
 ) {
+
     int choice;
 
     do {
+
         cout << "\n========== PATIENT DASHBOARD ==========\n";
         cout << "1. View My Profile\n";
         cout << "2. View Doctor Information\n";
@@ -353,37 +398,56 @@ void patientDashboard(
         cout << "\nEnter your choice: ";
 
         if (!(cin >> choice)) {
+
             cout << "Invalid input!\n";
+
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
             continue;
         }
 
         switch (choice) {
 
+            // VIEW PERSONAL PROFILE
+
             case 1:
-                cout << "Patient profile feature coming soon.\n";
+                patientSystem.viewPatientProfile(patientID);
                 break;
+
+
+            // VIEW AVAILABLE DOCTORS
 
             case 2:
                 doctorSystem.viewAvailableDoctors();
                 break;
 
+
+            // BOOK APPOINTMENT
+
             case 3:
                 appointmentSystem.bookAppointment(patientID);
                 break;
+
+
+            // VIEW APPOINTMENT HISTORY
 
             case 4:
                 cout << "Appointment history coming soon.\n";
                 break;
 
+
+            // CHECK QUEUE STATUS
+
             case 5:
                 queueSystem.viewPatientQueue(patientID);
                 break;
 
+
             case 0:
                 cout << "Logging out...\n";
                 break;
+
 
             default:
                 cout << "Invalid choice. Please try again.\n";
@@ -394,6 +458,7 @@ void patientDashboard(
 
 
 // MAIN PROGRAM
+
 int main() {
 
     PatientManagement patientSystem;
@@ -416,6 +481,7 @@ int main() {
     int choice;
 
     do {
+
         cout << "\n================================\n";
         cout << "          HOSPITAL SYSTEM\n";
         cout << "================================\n";
@@ -428,16 +494,23 @@ int main() {
         cout << "Enter your choice: ";
 
         if (!(cin >> choice)) {
+
             cout << "Invalid input!\n";
+
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
             continue;
         }
 
         switch (choice) {
 
+            // ADMIN LOGIN
+
             case 1:
+
                 if (auth.adminLogin()) {
+
                     adminMenu(
                         patientSystem,
                         doctorSystem,
@@ -445,18 +518,28 @@ int main() {
                         reportSystem
                     );
                 }
+
                 break;
+
+
+            // PATIENT REGISTRATION
 
             case 2:
                 auth.patientRegistration();
                 break;
 
+
+            // PATIENT LOGIN
+
             case 3: {
+
                 int patientID = auth.patientLogin();
 
                 if (patientID != -1) {
+
                     patientDashboard(
                         patientID,
+                        patientSystem,
                         doctorSystem,
                         appointmentSystem,
                         queueSystem
@@ -466,9 +549,11 @@ int main() {
                 break;
             }
 
+
             case 0:
                 cout << "\nThank you for using Hospital System!\n";
                 break;
+
 
             default:
                 cout << "Invalid choice!\n";
