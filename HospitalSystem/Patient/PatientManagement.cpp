@@ -9,15 +9,17 @@
 
 using namespace std;
 
-const int MAX_LOGIN_TRIES = 3;
 
-// Check whether phone contains 8-15 digits
+// CHECK PHONE NUMBER FORMAT
+
 bool isValidPhone(const string &phone) {
+
     if (phone.length() < 8 || phone.length() > 15) {
         return false;
     }
 
     for (int i = 0; i < (int)phone.length(); i++) {
+
         if (phone[i] < '0' || phone[i] > '9') {
             return false;
         }
@@ -28,15 +30,20 @@ bool isValidPhone(const string &phone) {
 
 
 // CONSTRUCTOR
+
 PatientManagement::PatientManagement()
     : FILE_NAME("database/patients.csv") {
+
     nextID = 1;
+
     loadPatients();
 }
+
 
 // SAVE PATIENTS TO CSV
 
 void PatientManagement::savePatients() {
+
     ofstream file(FILE_NAME.c_str());
 
     if (!file.is_open()) {
@@ -45,6 +52,7 @@ void PatientManagement::savePatients() {
     }
 
     for (int i = 0; i < (int)patients.size(); i++) {
+
         file << patients[i].getID() << ","
              << patients[i].getName() << ","
              << patients[i].getAge() << ","
@@ -60,6 +68,7 @@ void PatientManagement::savePatients() {
 // LOAD PATIENTS FROM CSV
 
 void PatientManagement::loadPatients() {
+
     ifstream file(FILE_NAME.c_str());
 
     if (!file.is_open()) {
@@ -70,19 +79,25 @@ void PatientManagement::loadPatients() {
     string line;
 
     while (getline(file, line)) {
+
         stringstream ss(line);
 
-        string idText, name, ageText, gender, phone, address;
+        string idText;
+        string name;
+        string ageText;
+        string gender;
+        string phone;
+        string address;
 
         if (!getline(ss, idText, ',') ||
             !getline(ss, name, ',') ||
             !getline(ss, ageText, ',') ||
             !getline(ss, gender, ',') ||
             !getline(ss, phone, ',')) {
+
             continue;
         }
 
-        // Address is optional for older CSV records
         if (!getline(ss, address)) {
             address = "Not provided";
         }
@@ -112,8 +127,13 @@ void PatientManagement::loadPatients() {
 // REGISTER PATIENT
 
 void PatientManagement::registerPatient() {
-    string name, gender, phone, address;
+
+    string name;
+    string gender;
+    string phone;
+    string address;
     string genderInput;
+
     int age;
 
     cout << "\n--- Register New Patient ---\n";
@@ -124,9 +144,12 @@ void PatientManagement::registerPatient() {
     cout << "Enter age: ";
 
     if (!(cin >> age)) {
+
         cout << "Invalid age!\n";
+
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
         return;
     }
 
@@ -157,8 +180,10 @@ void PatientManagement::registerPatient() {
         return;
     }
 
-    // Check for duplicate phone numbers
+    // CHECK FOR DUPLICATE PHONE NUMBERS
+
     for (int i = 0; i < (int)patients.size(); i++) {
+
         if (patients[i].getPhone() == phone) {
             cout << "This phone number is already registered.\n";
             return;
@@ -181,8 +206,10 @@ void PatientManagement::registerPatient() {
 }
 
 
-// VIEW PATIENTS
+// VIEW ALL PATIENTS
+
 void PatientManagement::viewPatients() const {
+
     cout << "\n--- Patient List ---\n";
 
     if (patients.empty()) {
@@ -195,23 +222,33 @@ void PatientManagement::viewPatients() const {
     }
 }
 
+
 // SEARCH PATIENT
+
 void PatientManagement::searchPatient() const {
+
     int id;
 
     cout << "\nEnter Patient ID: ";
 
     if (!(cin >> id)) {
+
         cout << "Invalid ID!\n";
+
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
         return;
     }
 
     for (int i = 0; i < (int)patients.size(); i++) {
+
         if (patients[i].getID() == id) {
+
             cout << "\nPatient found!\n";
+
             patients[i].displayInfo();
+
             return;
         }
     }
@@ -219,24 +256,35 @@ void PatientManagement::searchPatient() const {
     cout << "Patient not found.\n";
 }
 
+
 // UPDATE PATIENT
 
 void PatientManagement::updatePatient() {
+
     int id;
 
     cout << "\nEnter Patient ID to update: ";
 
     if (!(cin >> id)) {
+
         cout << "Invalid ID!\n";
+
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
         return;
     }
 
     for (int i = 0; i < (int)patients.size(); i++) {
+
         if (patients[i].getID() == id) {
-            string name, gender, phone, address;
+
+            string name;
+            string gender;
+            string phone;
+            string address;
             string genderInput;
+
             int age;
 
             cout << "Enter new name: ";
@@ -245,9 +293,12 @@ void PatientManagement::updatePatient() {
             cout << "Enter new age: ";
 
             if (!(cin >> age)) {
+
                 cout << "Invalid age!\n";
+
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
                 return;
             }
 
@@ -278,9 +329,14 @@ void PatientManagement::updatePatient() {
                 return;
             }
 
+            // CHECK WHETHER ANOTHER PATIENT USES THIS PHONE
+
             for (int j = 0; j < (int)patients.size(); j++) {
+
                 if (j != i && patients[j].getPhone() == phone) {
+
                     cout << "Phone number already belongs to another patient.\n";
+
                     return;
                 }
             }
@@ -288,11 +344,14 @@ void PatientManagement::updatePatient() {
             cout << "Enter new address: ";
             getline(cin >> ws, address);
 
-            patients[i].updateInfo(name, age, gender, phone, address);
+            patients[i].updateInfo(
+                name, age, gender, phone, address
+            );
 
             savePatients();
 
             cout << "\nPatient information updated!\n";
+
             return;
         }
     }
@@ -302,25 +361,33 @@ void PatientManagement::updatePatient() {
 
 
 // DELETE PATIENT
+
 void PatientManagement::deletePatient() {
+
     int id;
 
     cout << "\nEnter Patient ID to delete: ";
 
     if (!(cin >> id)) {
+
         cout << "Invalid ID!\n";
+
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
         return;
     }
 
     for (int i = 0; i < (int)patients.size(); i++) {
+
         if (patients[i].getID() == id) {
+
             patients.erase(patients.begin() + i);
 
             savePatients();
 
             cout << "\nPatient deleted successfully!\n";
+
             return;
         }
     }
@@ -329,17 +396,53 @@ void PatientManagement::deletePatient() {
 }
 
 
+// VIEW PATIENT PROFILE
+
+void PatientManagement::viewPatientProfile(int patientID) const {
+
+    cout << "\n================================\n";
+    cout << "        MY PATIENT PROFILE\n";
+    cout << "================================\n";
+
+    // FIND THE LOGGED-IN PATIENT
+
+    for (int i = 0; i < (int)patients.size(); i++) {
+
+        if (patients[i].getID() == patientID) {
+
+            cout << "\nPatient ID : P" << patients[i].getID();
+            cout << "\nName       : " << patients[i].getName();
+            cout << "\nAge        : " << patients[i].getAge();
+            cout << "\nGender     : " << patients[i].getGender();
+            cout << "\nPhone      : " << patients[i].getPhone();
+            cout << "\nAddress    : " << patients[i].getAddress();
+
+            cout << "\n\n================================\n";
+
+            return;
+        }
+    }
+
+    cout << "\nPatient profile not found.\n";
+}
+
+
+// PATIENT LOGIN
+
 int PatientManagement::loginPatient() const {
 
     cout << "\n========== PATIENT LOGIN ==========\n";
 
     if (patients.empty()) {
+
         cout << "No patients registered yet. Please register first.\n";
+
         return -1;
     }
 
-    int tries = 0;
     const int MAX_LOGIN_TRIES = 3;
+
+    int tries = 0;
 
     while (tries < MAX_LOGIN_TRIES) {
 
@@ -349,6 +452,7 @@ int PatientManagement::loginPatient() const {
         cout << "\nPatient ID number (example: 1 for P1): ";
 
         if (!(cin >> id)) {
+
             cout << "Invalid ID!\n";
 
             cin.clear();
@@ -365,16 +469,17 @@ int PatientManagement::loginPatient() const {
         cout << "Phone number: ";
         getline(cin >> ws, phone);
 
+        // CHECK PATIENT ID AND PHONE NUMBER
+
         for (int i = 0; i < (int)patients.size(); i++) {
 
             if (patients[i].getID() == id &&
                 patients[i].getPhone() == phone) {
 
                 cout << "\nLogin successful!\n";
+
                 cout << "Welcome, "
                      << patients[i].getName() << "!\n";
-
-                patients[i].displayInfo();
 
                 return patients[i].getID();
             }
@@ -383,6 +488,7 @@ int PatientManagement::loginPatient() const {
         tries++;
 
         cout << "Wrong Patient ID or phone number.\n";
+
         cout << "Attempts left: "
              << MAX_LOGIN_TRIES - tries << "\n";
     }
@@ -391,4 +497,3 @@ int PatientManagement::loginPatient() const {
 
     return -1;
 }
-
