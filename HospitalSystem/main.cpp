@@ -19,7 +19,8 @@ void adminMenu(
     PatientManagement &patientSystem,
     DoctorManagement &doctorSystem,
     QueueManagement &queueSystem,
-    ReportManagement &reportSystem
+    ReportManagement &reportSystem,
+    AppointmentManagement &appointmentSystem
 ) {
 
     int choice;
@@ -33,6 +34,7 @@ void adminMenu(
         cout << "2. Doctor Management\n";
         cout << "3. Queue Management\n";
         cout << "4. Reports\n";
+        cout << "5. Appointment Management\n";
         cout << "0. Logout\n";
         cout << "================================\n";
 
@@ -361,8 +363,34 @@ void adminMenu(
             }
 
 
+            case 5: {
+                int appointmentChoice;
+                do {
+                    cout << "\n========== APPOINTMENT MANAGEMENT ==========\n";
+                    cout << "1. View All Appointments\n";
+                    cout << "2. Search Appointment\n";
+                    cout << "3. Update Appointment Status\n";
+                    cout << "0. Back to Admin Dashboard\n";
+                    cout << "Enter choice: ";
+                    if (!(cin >> appointmentChoice)) {
+                        cout << "Invalid input!\n";
+                        cin.clear();
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                        continue;
+                    }
+                    switch (appointmentChoice) {
+                        case 1: appointmentSystem.viewAllAppointments(); break;
+                        case 2: appointmentSystem.searchAppointment(); break;
+                        case 3: appointmentSystem.updateAppointmentStatus(); break;
+                        case 0: cout << "Returning to Admin Dashboard...\\n"; break;
+                        default: cout << "Invalid choice!\\n";
+                    }
+                } while (appointmentChoice != 0);
+                break;
+            }
+
             case 0:
-                cout << "\nAdmin logged out successfully!\n";
+                cout << "\\nAdmin logged out successfully!\\n";
                 break;
 
             default:
@@ -443,6 +471,14 @@ void patientDashboard(
                 queueSystem.viewPatientQueue(patientID);
                 break;
 
+            case 6:
+                appointmentSystem.rescheduleAppointment(patientID);
+                break;
+
+            case 7:
+                appointmentSystem.cancelAppointment(patientID);
+                break;
+
 
             case 0:
                 cout << "Logging out...\n";
@@ -515,7 +551,8 @@ int main() {
                         patientSystem,
                         doctorSystem,
                         queueSystem,
-                        reportSystem
+                        reportSystem,
+                        appointmentSystem
                     );
                 }
 
